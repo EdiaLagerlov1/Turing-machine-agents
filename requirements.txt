@@ -1,4 +1,9 @@
-deep-translator
-sentence-transformers
-numpy
-matplotlib
+google-generativeai
+sentence-transformers~=5.1.2
+numpy~=2.3.4
+matplotlib~=3.10.7
+python-dotenv~=1.2.1
+
+google~=3.0.0
+protobuf~=5.29.5
+dotenv~=0.9.9

@@ -1,6 +1,6 @@
 """
 Multi-Agent Translation System with Vectorial Distance Analysis
-Implements 4 agents that translate sentences through a chain and analyze semantic drift
+Implements 4 AI agents using Google Gemini that translate sentences through a chain and analyze semantic drift
 """
 
 import random
@@ -8,24 +8,39 @@ import csv
 import os
 import numpy as np
 import matplotlib.pyplot as plt
-from deep_translator import GoogleTranslator
+import google.generativeai as genai
 from sentence_transformers import SentenceTransformer
 import time
 from datetime import datetime
+from dotenv import load_dotenv
+
+# Load environment variables
+load_dotenv()
+
+# Configure Gemini API
+genai.configure(api_key=os.getenv("TuringApi"))
 
 
 class Agent1:
-    """Agent 1: Translates English to French"""
+    """Agent 1: AI Agent that translates English to French using Google Gemini"""
 
     def __init__(self):
-        self.translator = GoogleTranslator(source='en', target='fr')
+        self.model = genai.GenerativeModel('gemini-2.0-flash')
 
     def translate(self, sentence):
-        """Translate English sentence to French"""
+        """Translate English sentence to French using Google Gemini AI"""
         try:
-            result = self.translator.translate(sentence)
+            prompt = f"""You are a professional translator AI agent. Translate the following English sentence to French.
+Return ONLY the French translation, without any explanations or additional text.
+
+English sentence: {sentence}
+
+French translation:"""
+
+            response = self.model.generate_content(prompt)
+            result = response.text.strip()
             print(f"Agent 1 (EN→FR): {sentence[:50]}... → {result[:50]}...")
-            time.sleep(0.5)  # Rate limiting
+            time.sleep(1)  # Rate limiting for free tier
             return result
         except Exception as e:
             print(f"Agent 1 Error: {e}")
@@ -33,17 +48,25 @@ class Agent1:
 
 
 class Agent2:
-    """Agent 2: Translates French to Hebrew"""
+    """Agent 2: AI Agent that translates French to Hebrew using Google Gemini"""
 
     def __init__(self):
-        self.translator = GoogleTranslator(source='fr', target='iw')
+        self.model = genai.GenerativeModel('gemini-2.0-flash')
 
     def translate(self, sentence):
-        """Translate French sentence to Hebrew"""
+        """Translate French sentence to Hebrew using Google Gemini AI"""
         try:
-            result = self.translator.translate(sentence)
+            prompt = f"""You are a professional translator AI agent. Translate the following French sentence to Hebrew.
+Return ONLY the Hebrew translation, without any explanations or additional text.
+
+French sentence: {sentence}
+
+Hebrew translation:"""
+
+            response = self.model.generate_content(prompt)
+            result = response.text.strip()
             print(f"Agent 2 (FR→HE): {sentence[:50]}... → {result[:50]}...")
-            time.sleep(0.5)  # Rate limiting
+            time.sleep(1)  # Rate limiting for free tier
             return result
         except Exception as e:
             print(f"Agent 2 Error: {e}")
@@ -51,17 +74,25 @@ class Agent2:
 
 
 class Agent3:
-    """Agent 3: Translates Hebrew to English"""
+    """Agent 3: AI Agent that translates Hebrew to English using Google Gemini"""
 
     def __init__(self):
-        self.translator = GoogleTranslator(source='iw', target='en')
+        self.model = genai.GenerativeModel('gemini-2.0-flash')
 
     def translate(self, sentence):
-        """Translate Hebrew sentence to English"""
+        """Translate Hebrew sentence to English using Google Gemini AI"""
         try:
-            result = self.translator.translate(sentence)
+            prompt = f"""You are a professional translator AI agent. Translate the following Hebrew sentence to English.
+Return ONLY the English translation, without any explanations or additional text.
+
+Hebrew sentence: {sentence}
+
+English translation:"""
+
+            response = self.model.generate_content(prompt)
+            result = response.text.strip()
             print(f"Agent 3 (HE→EN): {sentence[:50]}... → {result[:50]}...")
-            time.sleep(0.5)  # Rate limiting
+            time.sleep(1)  # Rate limiting for free tier
             return result
         except Exception as e:
             print(f"Agent 3 Error: {e}")

@@ -1,18 +1,18 @@
 # Multi-Agent Translation System with Vectorial Distance Analysis
 
 ## Overview
-This project implements a 4-agent translation system that demonstrates semantic drift through a chain of translations (English → French → Hebrew → English). It calculates vectorial distances between input and output sentences to measure how much meaning is lost or changed through the translation chain.
+This project implements a 4-agent AI system using Google Gemini that demonstrates semantic drift through a chain of translations (English → French → Hebrew → English). It calculates vectorial distances between input and output sentences to measure how much meaning is lost or changed through the translation chain.
 
 ## Architecture
 
-### Agent 1: English → French Translator
-Takes an English sentence and translates it to French using Google Translate.
+### Agent 1: English → French AI Translator
+AI agent using Google Gemini to translate English sentences to French with professional translation prompts.
 
-### Agent 2: French → Hebrew Translator
-Takes a French sentence and translates it to Hebrew using Google Translate.
+### Agent 2: French → Hebrew AI Translator
+AI agent using Google Gemini to translate French sentences to Hebrew with professional translation prompts.
 
-### Agent 3: Hebrew → English Translator
-Takes a Hebrew sentence and translates it back to English using Google Translate.
+### Agent 3: Hebrew → English AI Translator
+AI agent using Google Gemini to translate Hebrew sentences back to English with professional translation prompts.
 
 ### Agent 4: Orchestrator
 - Generates random 15-word English sentences
@@ -29,10 +29,26 @@ Takes a Hebrew sentence and translates it back to English using Google Translate
 
 ## Installation
 
-1. Install dependencies:
-```bash
-pip install -r requirements.txt
-```
+1. **Get FREE Google Gemini API Key:**
+   - Visit [https://aistudio.google.com/app/apikey](https://aistudio.google.com/app/apikey)
+   - Sign in with your Google account
+   - Click "Create API Key"
+   - Copy the API key
+   - **No credit card required!** Completely free!
+
+2. **Set up environment variables:**
+   ```bash
+   # Create .env file from template
+   cp .env.example .env
+
+   # Edit .env and add your API key
+   # GEMINI_API_KEY=your-actual-api-key-here
+   ```
+
+3. **Install dependencies:**
+   ```bash
+   pip install -r requirements.txt
+   ```
 
 ## Usage
 
@@ -142,18 +158,23 @@ The graph title will display: `Mean: 0.1234 | Variance: 0.0045 | Stopping Thresh
 
 ## Dependencies
 
-- `deep-translator`: Google Translate API wrapper
+- `google-generativeai`: Google Gemini AI API client
 - `sentence-transformers`: Sentence embedding models
 - `numpy`: Numerical computations
 - `matplotlib`: Data visualization
-- `torch`: PyTorch backend for transformers
+- `python-dotenv`: Environment variable management
+- `torch`: PyTorch backend for transformers (auto-installed)
 
 ## Notes
 
-- Translation API has rate limiting (0.5s delay between calls)
-- First run downloads the sentence-transformers model (~80MB)
-- Results folder is created automatically if it doesn't exist
-- Each run creates unique timestamped files (no overwriting of previous results)
+- **100% FREE**: Google Gemini API is completely free with generous limits
+- **Free Tier Limits**: 15 requests/minute, 1,500 requests/day
+- **Rate Limiting**: 1s delay between API calls (adjusted for free tier)
+- **Model Used**: Gemini Pro (gemini-pro)
+- **No Credit Card**: Setup requires no payment information
+- **First Run**: Downloads the sentence-transformers model (~80MB)
+- **Results**: Automatically creates results folder and timestamped files
+- **API Key Security**: Never commit your `.env` file to git (already in .gitignore)
 
 ## Stopping Conditions
 

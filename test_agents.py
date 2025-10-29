@@ -1,7 +1,7 @@
-"""Quick test of the translation agents system"""
+"""Quick test of the Google Gemini AI translation agents system"""
 from translation_agents import Agent1, Agent2, Agent3, Agent4, VectorDistanceCalculator
 
-print("Testing Agent System...")
+print("Testing Google Gemini AI Agent System...")
 print("="*80)
 
 # Initialize agents
